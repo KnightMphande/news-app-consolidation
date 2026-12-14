@@ -1,0 +1,121 @@
+Automated validation - 14 December 2026
+
+Automated database: isolated in-memory SQLite.
+No new Docker or MariaDB server execution is claimed.
+Build paths are displayed relative to <project-root>.
+Python: 3.13.5
+Django: 6.1.1
+djangorestframework: 3.18.1
+Sphinx: 9.2.0
+
+
+
+Django system check
+Exit code: 0
+System check identified no issues (0 silenced).
+
+
+Migration consistency
+Exit code: 0
+No changes detected
+
+
+Complete behavioural suite
+Exit code: 0
+Found 89 test(s).
+System check identified no issues (0 silenced).
+Creating test database for alias 'default'...
+.........................................................................................
+----------------------------------------------------------------------
+Ran 89 tests in 10.300s
+
+OK
+Destroying test database for alias 'default'...
+
+PEP 8 authored Python
+Exit code: 0
+
+
+
+Strict Sphinx rebuild
+Exit code: 0
+Running Sphinx v9.2.0
+loading translations [en]... done
+building [mo]: all of 0 po files
+writing output...
+building [html]: all source files
+updating environment: [new config] 6 added, 0 changed, 0 removed
+reading sources... [ 17%] index
+reading sources... [ 33%] modules
+reading sources... [ 50%] news
+reading sources... [ 67%] news.management
+reading sources... [ 83%] news.management.commands
+reading sources... [100%] user_guide
+
+looking for now-outdated files... none found
+pickling environment... done
+checking consistency... done
+preparing documents... done
+copying assets...
+copying static files...
+Writing evaluated template result to <project-root>/docs/_build/html/_static/basic.css
+Writing evaluated template result to <project-root>/docs/_build/html/_static/language_data.js
+Writing evaluated template result to <project-root>/docs/_build/html/_static/documentation_options.js
+Writing evaluated template result to <project-root>/docs/_build/html/_static/alabaster.css
+copying static files: done
+copying extra files...
+copying extra files: done
+copying assets: done
+writing output... [ 17%] index
+writing output... [ 33%] modules
+writing output... [ 50%] news
+writing output... [ 67%] news.management
+writing output... [ 83%] news.management.commands
+writing output... [100%] user_guide
+
+generating indices... genindex py-modindex done
+highlighting module code... [  9%] news.admin
+highlighting module code... [ 18%] news.api_views
+highlighting module code... [ 27%] news.apps
+highlighting module code... [ 36%] news.forms
+highlighting module code... [ 45%] news.management.commands.setup_roles
+highlighting module code... [ 55%] news.models
+highlighting module code... [ 64%] news.notifications
+highlighting module code... [ 73%] news.roles
+highlighting module code... [ 82%] news.serializers
+highlighting module code... [ 91%] news.signals
+highlighting module code... [100%] news.views
+
+writing additional pages... search done
+dumping search index in English (code: en)... done
+dumping object inventory... done
+build succeeded.
+
+The HTML pages are in docs/_build/html.
+
+
+Git object integrity
+Exit code: 0
+
+
+
+Ignored private and generated files
+Exit code: 0
+.env
+.venv/
+myenv/
+db.sqlite3
+sample.sql
+news_backup.json
+docs/_build/html/.doctrees/environment.pickle
+
+
+Tracked file exclusions: PASS.
+Compose YAML/environment consistency: PASS (static only).
+Generated HTML local links, anchors and assets: PASS.
+HTML pages checked: 21
+Authored syntax/docstrings: PASS.
+Application implementation equivalence: PASS (docstrings ignored).
+Dockerfile, Compose and dependency pins: unchanged.
+
+All recorded checks passed.
