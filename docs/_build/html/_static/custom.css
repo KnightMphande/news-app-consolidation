@@ -1,1 +1,8 @@
-/* This file intentionally left blank. */
+/* Keep long API signatures readable on smaller screens. */
+div.body {
+    max-width: 72rem;
+}
+
+div.body pre {
+    overflow-x: auto;
+}
