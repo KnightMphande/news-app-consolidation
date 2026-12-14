@@ -20,7 +20,7 @@ class PublisherSerializer(serializers.ModelSerializer):
     """Represent a publisher and its newsroom members."""
 
     class Meta:
-        """Expose publisher details and newsroom membership as read-only fields."""
+        """Expose read-only publisher details and newsroom membership."""
 
         model = Publisher
         fields = (
@@ -47,7 +47,7 @@ class ArticleSerializer(serializers.ModelSerializer):
     )
 
     class Meta:
-        """Allow writes to title, content and publisher; keep other fields read-only."""
+        """Allow writes to title, content and publisher only."""
 
         model = Article
         fields = (
@@ -112,7 +112,7 @@ class NewsletterSerializer(serializers.ModelSerializer):
     articles = serializers.SerializerMethodField()
 
     class Meta:
-        """Expose newsletter metadata and its approved articles as read-only fields."""
+        """Expose read-only newsletter metadata and approved articles."""
 
         model = Newsletter
         fields = (

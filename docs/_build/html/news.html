@@ -9,6 +9,7 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
     <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=c839fe89" />
     <script src="_static/documentation_options.js?v=8d563738"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
@@ -60,7 +61,7 @@
 </section>
 <section id="module-news.admin">
 <span id="news-admin-module"></span><h2>news.admin module<a class="headerlink" href="#module-news.admin" title="Link to this heading">¶</a></h2>
-<p>Administrative data management; publish through the website approval view.</p>
+<p>Manage administrative data; publish through the website approval view.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="news.admin.CustomUserAdmin">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.admin.</span></span><span class="sig-name descname"><span class="pre">CustomUserAdmin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin_site</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/admin.html#CustomUserAdmin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.admin.CustomUserAdmin" title="Link to this definition">¶</a></dt>
@@ -270,7 +271,7 @@ the website/API, where subscriber notifications are also triggered.</p>
 </section>
 <section id="module-news.api_views">
 <span id="news-api-views-module"></span><h2>news.api_views module<a class="headerlink" href="#module-news.api_views" title="Link to this heading">¶</a></h2>
-<p>Token-authenticated article endpoints and signed internal approval events.</p>
+<p>Token-authenticated article API and signed internal approval events.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="news.api_views.approved_article_event">
 <span class="sig-prename descclassname"><span class="pre">news.api_views.</span></span><span class="sig-name descname"><span class="pre">approved_article_event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_views.html#approved_article_event"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_views.approved_article_event" title="Link to this definition">¶</a></dt>
@@ -440,7 +441,7 @@ not send notifications again.</p>
 <dt class="sig sig-object py" id="news.forms.NewsletterForm">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.forms.</span></span><span class="sig-name descname"><span class="pre">NewsletterForm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/forms.html#NewsletterForm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.forms.NewsletterForm" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ModelForm</span></code></p>
-<p>Let journalists and editors curate a newsletter from approved articles.</p>
+<p>Let journalists and editors curate approved articles.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="news.forms.NewsletterForm.Meta">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Meta</span></span><a class="reference internal" href="_modules/news/forms.html#NewsletterForm.Meta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.forms.NewsletterForm.Meta" title="Link to this definition">¶</a></dt>
@@ -491,7 +492,7 @@ not send notifications again.</p>
 <dt class="sig sig-object py" id="news.forms.SubscriptionForm.Meta">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Meta</span></span><a class="reference internal" href="_modules/news/forms.html#SubscriptionForm.Meta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.forms.SubscriptionForm.Meta" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Expose the publisher and journalist subscriptions a reader can edit.</p>
+<p>Expose a reader’s publisher and journalist subscriptions.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="news.forms.SubscriptionForm.Meta.model">
 <span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#news.forms.SubscriptionForm.Meta.model" title="Link to this definition">¶</a></dt>
@@ -587,7 +588,7 @@ This prevents accidental removal of their own management access.</p>
 <dt class="sig sig-object py" id="news.forms.PublisherForm.Meta">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Meta</span></span><a class="reference internal" href="_modules/news/forms.html#PublisherForm.Meta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.forms.PublisherForm.Meta" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Expose publication details and affiliations, without account roles.</p>
+<p>Expose publication details and affiliations.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="news.forms.PublisherForm.Meta.model">
 <span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#news.forms.PublisherForm.Meta.model" title="Link to this definition">¶</a></dt>
@@ -609,7 +610,7 @@ This prevents accidental removal of their own management access.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="news.forms.PublisherForm.save">
 <span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">commit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/forms.html#PublisherForm.save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.forms.PublisherForm.save" title="Link to this definition">¶</a></dt>
-<dd><p>Persist the publication and retain the acting editor’s membership.</p>
+<dd><p>Save the publication and retain the acting editor as a member.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -633,12 +634,12 @@ This prevents accidental removal of their own management access.</p>
 </section>
 <section id="module-news.models">
 <span id="news-models-module"></span><h2>news.models module<a class="headerlink" href="#module-news.models" title="Link to this heading">¶</a></h2>
-<p>Normalised news entities, relationship constraints, and content validation.</p>
+<p>News entities, relationship constraints and content validation.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="news.models.User">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.models.</span></span><span class="sig-name descname"><span class="pre">User</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/models.html#User"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.models.User" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractUser</span></code></p>
-<p>Store a news role and the publishers and journalists a reader follows.</p>
+<p>Store account roles and reader subscriptions.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="news.models.User.Role">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Role</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/models.html#User.Role"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.models.User.Role" title="Link to this definition">¶</a></dt>
@@ -966,7 +967,7 @@ object the first time, the query is executed.</p>
 <dt class="sig sig-object py" id="news.models.Publisher">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.models.</span></span><span class="sig-name descname"><span class="pre">Publisher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/models.html#Publisher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.models.Publisher" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Model</span></code></p>
-<p>Represent a news organisation and its roster of editors and journalists.</p>
+<p>Represent a publication and its editors and journalists.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="news.models.Publisher.name">
 <span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#news.models.Publisher.name" title="Link to this definition">¶</a></dt>
@@ -1472,7 +1473,7 @@ object the first time, the query is executed.</p>
 </section>
 <section id="module-news.notifications">
 <span id="news-notifications-module"></span><h2>news.notifications module<a class="headerlink" href="#module-news.notifications" title="Link to this heading">¶</a></h2>
-<p>Subscriber delivery and signed internal API integration with bounded timeouts.</p>
+<p>Subscriber delivery and signed API events with bounded timeouts.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="news.notifications.notify_article_approval">
 <span class="sig-prename descclassname"><span class="pre">news.notifications.</span></span><span class="sig-name descname"><span class="pre">notify_article_approval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">article</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/notifications.html#notify_article_approval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.notifications.notify_article_approval" title="Link to this definition">¶</a></dt>
@@ -1561,7 +1562,7 @@ next permission check uses the updated membership.</p>
 <dt class="sig sig-object py" id="news.serializers.PublisherSerializer.Meta">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Meta</span></span><a class="reference internal" href="_modules/news/serializers.html#PublisherSerializer.Meta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.serializers.PublisherSerializer.Meta" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Expose publisher details and newsroom membership as read-only fields.</p>
+<p>Expose read-only publisher details and newsroom membership.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="news.serializers.PublisherSerializer.Meta.model">
 <span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#news.serializers.PublisherSerializer.Meta.model" title="Link to this definition">¶</a></dt>
@@ -1591,7 +1592,7 @@ next permission check uses the updated membership.</p>
 <dt class="sig sig-object py" id="news.serializers.ArticleSerializer.Meta">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Meta</span></span><a class="reference internal" href="_modules/news/serializers.html#ArticleSerializer.Meta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.serializers.ArticleSerializer.Meta" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Allow writes to title, content and publisher; keep other fields read-only.</p>
+<p>Allow writes to title, content and publisher only.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="news.serializers.ArticleSerializer.Meta.model">
 <span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#news.serializers.ArticleSerializer.Meta.model" title="Link to this definition">¶</a></dt>
@@ -1630,7 +1631,7 @@ the model’s membership rule before writing API data.</p>
 <dt class="sig sig-object py" id="news.serializers.NewsletterSerializer.Meta">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Meta</span></span><a class="reference internal" href="_modules/news/serializers.html#NewsletterSerializer.Meta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.serializers.NewsletterSerializer.Meta" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Expose newsletter metadata and its approved articles as read-only fields.</p>
+<p>Expose read-only newsletter metadata and approved articles.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="news.serializers.NewsletterSerializer.Meta.model">
 <span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#news.serializers.NewsletterSerializer.Meta.model" title="Link to this definition">¶</a></dt>
@@ -1697,7 +1698,7 @@ to reconcile group membership.</p>
 </section>
 <section id="module-news.views">
 <span id="news-views-module"></span><h2>news.views module<a class="headerlink" href="#module-news.views" title="Link to this heading">¶</a></h2>
-<p>Browser workflows with session authentication and object ownership checks.</p>
+<p>Session-authenticated browser workflows with article ownership checks.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="news.views.visible_articles">
 <span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">visible_articles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/views.html#visible_articles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.visible_articles" title="Link to this definition">¶</a></dt>
@@ -1837,7 +1838,7 @@ demo accounts before its browser journeys can be exercised.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="news.views.publisher_detail">
 <span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">publisher_detail</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/views.html#publisher_detail"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.publisher_detail" title="Link to this definition">¶</a></dt>
-<dd><p>Show a publication’s newsroom and only the stories visible to this user.</p>
+<dd><p>Show newsroom members and articles visible to the current user.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -1886,6 +1887,10 @@ a link alone would not protect another editor’s publication.</p>
     </div>
 </search>
 <script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="user_guide.html">Setup and account guide</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Code reference</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="modules.html">news</a><ul class="current">
@@ -1921,7 +1926,7 @@ a link alone would not protect another editor’s publication.</p>
       &#169;2026, Knight Mphande.
       
       |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.1</a>
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
       &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
       
       |

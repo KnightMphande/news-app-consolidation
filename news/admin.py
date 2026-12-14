@@ -1,4 +1,4 @@
-"""Administrative data management; publish through the website approval view."""
+"""Manage administrative data; publish through the website approval view."""
 
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin

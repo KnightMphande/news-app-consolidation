@@ -1,4 +1,4 @@
-"""Normalised news entities, relationship constraints, and content validation."""
+"""News entities, relationship constraints and content validation."""
 
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser
@@ -7,7 +7,7 @@ from django.db import models
 
 
 class User(AbstractUser):
-    """Store a news role and the publishers and journalists a reader follows."""
+    """Store account roles and reader subscriptions."""
 
     class Role(models.TextChoices):
         """Canonical role values used by groups, forms and API checks."""
@@ -54,7 +54,7 @@ class User(AbstractUser):
 
 
 class Publisher(models.Model):
-    """Represent a news organisation and its roster of editors and journalists."""
+    """Represent a publication and its editors and journalists."""
 
     name = models.CharField(max_length=200, unique=True)
     description = models.TextField(blank=True)
@@ -74,7 +74,7 @@ class Publisher(models.Model):
     )
 
     class Meta:
-        """Declare model metadata or serializer/form field policy."""
+        """List publications alphabetically by name."""
 
         ordering = ["name"]
 
@@ -110,7 +110,7 @@ class Article(models.Model):
     approved = models.BooleanField(default=False)
 
     class Meta:
-        """Declare model metadata or serializer/form field policy."""
+        """Order newest articles first and declare approval permission."""
 
         ordering = ["-created_at", "-pk"]
         permissions = [
@@ -181,7 +181,7 @@ class Newsletter(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        """Declare model metadata or serializer/form field policy."""
+        """Order newsletters by creation time, newest first."""
 
         ordering = ["-created_at", "-pk"]
 

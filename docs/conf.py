@@ -4,6 +4,9 @@ import os
 import sys
 from pathlib import Path
 
+import django
+from django.conf import settings
+
 # Make the project packages importable from the documentation directory.
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
@@ -13,12 +16,13 @@ os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 
 os.environ.setdefault("NEWS_DB_PASSWORD", "documentation-only")
 
-import django
-
-from django.conf import settings
-
 # Autodoc imports models but never reads application data.
-settings.DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
+settings.DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": ":memory:",
+    },
+}
 django.setup()
 
 project = "News App"
@@ -38,8 +42,9 @@ autodoc_default_options = {
 }
 autodoc_typehints = "description"
 
-templates_path = ["_templates"]
+templates_path = []
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 
 html_theme = "alabaster"
 html_static_path = ["_static"]
+html_css_files = ["custom.css"]

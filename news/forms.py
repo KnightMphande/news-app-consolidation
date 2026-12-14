@@ -46,7 +46,7 @@ class ArticleForm(forms.ModelForm):
 
 
 class NewsletterForm(forms.ModelForm):
-    """Let journalists and editors curate a newsletter from approved articles."""
+    """Let journalists and editors curate approved articles."""
 
     class Meta:
         """Declare the fields exposed when curating a newsletter."""
@@ -90,7 +90,7 @@ class SubscriptionForm(forms.ModelForm):
     """Let readers manage their publisher and journalist subscriptions."""
 
     class Meta:
-        """Expose the publisher and journalist subscriptions a reader can edit."""
+        """Expose a reader's publisher and journalist subscriptions."""
 
         model = User
         fields = (
@@ -149,7 +149,7 @@ class PublisherForm(forms.ModelForm):
     """
 
     class Meta:
-        """Expose publication details and affiliations, without account roles."""
+        """Expose publication details and affiliations."""
 
         model = Publisher
         fields = ("name", "description", "editors", "journalists")
@@ -171,11 +171,12 @@ class PublisherForm(forms.ModelForm):
         ).order_by("username")
         self.fields["editors"].required = False
         self.fields["editors"].help_text = (
-            "Selected editors can manage this publication. You remain an editor."
+            "Selected editors can manage this publication. "
+            "You remain an editor."
         )
 
     def save(self, commit=True):
-        """Persist the publication and retain the acting editor's membership."""
+        """Save the publication and retain the acting editor as a member."""
         publisher = super().save(commit=commit)
         if commit:
             publisher.editors.add(self.user)

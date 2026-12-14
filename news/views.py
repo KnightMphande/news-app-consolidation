@@ -1,4 +1,4 @@
-"""Browser workflows with session authentication and object ownership checks."""
+"""Session-authenticated browser workflows with article ownership checks."""
 
 from django.contrib import messages
 from django.contrib.auth import login
@@ -424,7 +424,7 @@ def publisher_list(request):
 
 @login_required
 def publisher_detail(request, pk):
-    """Show a publication's newsroom and only the stories visible to this user."""
+    """Show newsroom members and articles visible to the current user."""
     publisher = get_object_or_404(
         Publisher.objects.prefetch_related("editors", "journalists"), pk=pk
     )
