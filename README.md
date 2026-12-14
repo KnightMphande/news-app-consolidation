@@ -1,4 +1,4 @@
-# News App — Capstone Consolidation
+# News App - Capstone Consolidation
 
 Django newsroom with reader, journalist and editor accounts, publishers,
 article approval, curated newsletters, subscriptions and a token-authenticated API.
@@ -11,10 +11,22 @@ Python 3.14 and MariaDB for a local installation, or Docker Desktop with Linux
 containers and Docker Compose. This repository retains the original dependency
 pins supplied with the project. Install the exact versions in requirements.txt.
 
+## Clone the project
+
+Install Git, then open PowerShell in the folder where you keep projects:
+
+```powershell
+git clone https://github.com/KnightMphande/news-app-consolidation.git
+cd news-app-consolidation
+```
+
+The repository root contains `manage.py`, `requirements.txt`, `news/` and
+`config/`. Choose either the local setup or Docker setup below.
+
 ## Local setup (PowerShell)
 
 ```powershell
-python -m venv .venv
+py -3.14 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 Copy-Item .env.example .env
@@ -26,7 +38,11 @@ Put the generated secret in NEWS_SECRET_KEY. Set NEWS_DB_PASSWORD to your
 MariaDB application's password. Never commit .env. NEWS_DB_ROOT_PASSWORD is only
 used by Compose. Existing terminal environment variables take precedence over .env.
 
-Using a MariaDB administrator, create the local database and user, replacing
+If PowerShell blocks activation, run `Set-ExecutionPolicy -Scope Process Bypass`
+in that window, then run `.\.venv\Scripts\Activate.ps1` again.
+
+Open the MariaDB command-line client from the Windows Start menu and sign in
+as a database administrator. Create the local database and user, replacing
 `CHOOSE_A_PASSWORD` with your own value:
 
 ```sql
@@ -50,13 +66,16 @@ account is needed for the ordinary browser journeys. Optional admin setup:
 
 ## Docker setup
 
-Copy .env.example to .env and replace all three placeholder secrets. The Compose
-database is separate from your existing Windows database; it starts empty.
+Start Docker Desktop and wait for its engine to run. Copy `.env.example` to
+`.env` if you have not done so already. Replace all three placeholder secrets,
+using different application and root database passwords. The Compose database
+is separate from your existing Windows database; it starts empty.
 
 ```powershell
 docker compose config --quiet
 docker compose up --build -d
-docker compose logs web
+docker compose ps
+docker compose logs --tail 60 web
 ```
 
 Open http://127.0.0.1:8000/. Compose waits for MariaDB, applies migrations and
@@ -78,17 +97,37 @@ permissions avoid granting the container app user wider database privileges.
 
 ## Verify on a different computer (Codespaces)
 
-Push this repository to GitHub, open a Codespace, and create a fresh .env there
-with your own secrets. Run `docker compose config --quiet` and
-`docker compose up --build -d`. In the Ports panel forward port 8000 privately.
-Add the forwarded hostname, without https:// or a path, to NEWS_ALLOWED_HOSTS in
-.env and run `docker compose up -d --force-recreate web`.
+Open this repository on GitHub and choose Code > Codespaces to create or reopen
+a Codespace. Its terminal uses Bash, so use these commands there:
+
+```bash
+cp .env.example .env
+code .env
+```
+
+Choose fresh private values for the three secrets. Then run:
+
+```bash
+docker compose config --quiet
+docker compose up --build -d
+docker compose ps
+docker compose logs --tail 60 web
+```
+
+In the Ports panel forward port 8000 privately. Add the forwarded hostname,
+without `https://` or a path, to `NEWS_ALLOWED_HOSTS` in `.env`, alongside
+`localhost,127.0.0.1`. Apply that setting with:
+
+```bash
+docker compose up -d --force-recreate web
+```
 
 Register a journalist and editor. As the editor create a publisher and assign the
 journalist; as the journalist create a draft; as the editor approve it and create
 a newsletter. Register a reader, view both and save subscriptions. Check
 `docker compose logs web` for approval email and the internal API response.
-Remote Docker execution remains a submission check until these commands succeed.
+A successful Codespaces deployment is recorded in `VALIDATION.md`, alongside
+the automated test and documentation build results.
 
 ## Documentation
 
@@ -97,7 +136,7 @@ tracked as explicitly requested by the Consolidation brief; build caches are ign
 
 ```powershell
 python -m pip install -r requirements-docs.txt
-python -m sphinx -b html -W --keep-going docs docs/_build/html
+python -m sphinx -E -a -b html -W --keep-going docs docs/_build/html
 Start-Process .\docs\_build\html\index.html
 ```
 
@@ -132,3 +171,7 @@ The baseline is on main, individual script documentation commits are on docs,
 and Docker/Compose changes are on container, branched from the baseline.
 Both branches are merged into main with merge commits. All three branches should
 be pushed so reviewers can inspect the workflow.
+
+The generated documentation includes a setup and account guide as well as the
+code reference. See `ASSESSMENT.md` for the requirement mapping and
+`VALIDATION.md` for the recorded checks and their scope.

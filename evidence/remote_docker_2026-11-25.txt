@@ -1,0 +1,44 @@
+Earlier remote Docker verification
+=================================
+
+Source: recorded Docker Compose console output.
+Run location: GitHub Codespaces, /workspaces/news-app-consolidation.
+Run date: 25 November 2026, as shown in the Django server log.
+Recorded on 14 December 2026.
+
+This is an excerpt from an earlier execution, not a newly executed Docker run.
+No account passwords, application secrets or database contents are included.
+
+Build output:
+
+  Image mariadb:11.4                      Pulled
+  Image news-app-consolidation-web        Built
+  Network news-app-consolidation_default  Created
+  Volume news-app-consolidation_news_data Created
+  Container news-app-consolidation-db-1   Healthy
+  Container news-app-consolidation-web-1  Started
+
+Container status from `docker compose ps`:
+
+  news-app-consolidation-db-1   mariadb:11.4
+  STATUS: Up 12 minutes (healthy)
+
+  news-app-consolidation-web-1  news-app-consolidation-web
+  STATUS: Up 12 minutes
+  PORTS: 127.0.0.1:8000->8000/tcp
+
+The web log reported successful database migrations, followed by:
+
+  Role groups and permissions configured successfully.
+  Performing system checks...
+  System check identified no issues (0 silenced).
+  November 25, 2026 - 21:05:39
+  Django version 6.1.1, using settings 'config.settings'
+  Starting WSGI development server at http://0.0.0.0:8000/
+
+Registration and the reader, journalist and editor journeys were checked
+through the forwarded website.
+
+The Dockerfile, compose.yaml and runtime dependency pins match the versions
+used for this deployment. Subsequent source changes are documentation and
+equivalent formatting.
