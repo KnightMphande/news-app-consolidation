@@ -447,7 +447,9 @@ class ArticleWritingTests(TestCase):
 
         cls.article = Article.objects.create(
             title="TOKOLOSHE STOLE MY WI-FI!",
-            content="A fictional resident blames a tokoloshe for slow internet.",
+            content=(
+                "A fictional resident blames a tokoloshe for slow internet."
+            ),
             author=cls.journalist,
             approved=True,
         )
@@ -460,7 +462,9 @@ class ArticleWritingTests(TestCase):
             "/articles/create/",
             {
                 "title": "TOKOLOSHE DEMANDS LOAD-SHEDDING REFUND!",
-                "content": "A fictional tokoloshe wants its electricity money back.",
+                "content": (
+                    "A fictional tokoloshe wants its electricity money back."
+                ),
                 "publisher": "",
                 # Extra submitted fields must not override these values.
                 "approved": "True",
@@ -753,7 +757,7 @@ class NewsletterPageTests(TestCase):
         )
 
     def test_editor_can_create_publisher_newsletter(self):
-        """Editors can curate for their publisher without article-add rights."""
+        """Editors can curate newsletters without article-add rights."""
         publisher = Publisher.objects.create(name="Editorial Daily")
         publisher.editors.add(self.editor)
         self.client.force_login(self.editor)
@@ -954,7 +958,7 @@ class NewsletterManagementTests(TestCase):
         )
 
     def test_author_can_delete_collection_without_deleting_articles(self):
-        """Verify that author can delete collection without deleting articles."""
+        """An author can delete a collection and preserve its articles."""
         self.client.force_login(self.journalist)
 
         response = self.client.post(
@@ -1038,7 +1042,7 @@ class SubscriptionManagementTests(TestCase):
         )
 
     def test_reader_can_subscribe_without_changing_another_account(self):
-        """Verify that reader can subscribe without changing another account."""
+        """Readers can change only their own subscriptions."""
         self.client.force_login(self.reader)
 
         response = self.client.post(
@@ -1097,7 +1101,7 @@ class SubscriptionManagementTests(TestCase):
         self.assertFalse(self.reader.subscribed_journalists.exists())
 
     def test_editors_and_journalists_cannot_manage_reader_subscriptions(self):
-        """Verify that editors and journalists cannot manage reader subscriptions."""
+        """Editors and journalists cannot manage reader subscriptions."""
         for user in (self.editor, self.journalist):
             with self.subTest(role=user.role):
                 self.client.force_login(user)
@@ -1331,7 +1335,7 @@ class ArticleWriteAPITests(TestCase):
         }
 
     def test_journalist_can_create_without_spoofing_author_or_approval(self):
-        """Verify that journalist can create without spoofing author or approval."""
+        """Journalists cannot spoof authorship or article approval."""
         self.authenticate(self.journalist)
         data = self.article_data()
         data["author"] = self.other_journalist.pk
@@ -1531,7 +1535,7 @@ class PublicationFailureTests(TestCase):
     @patch("news.notifications.requests.post")
     @patch("news.notifications.send_mass_mail")
     def test_http_failure_returns_warning_after_email(self, send_mail, post):
-        """The API caller receives a delivery warning while approval persists."""
+        """Return delivery warnings without undoing article approval."""
         import requests
 
         post.side_effect = requests.Timeout("unreachable")
@@ -1573,7 +1577,7 @@ class PublicationFailureTests(TestCase):
 
 
 class RegistrationWorkflowTests(TestCase):
-    """Exercise public registration, password validation and immediate access."""
+    """Exercise sign-up, password validation and immediate account access."""
 
     password = "Garden!9River-Sunshine"
 
@@ -1670,7 +1674,7 @@ class RegistrationWorkflowTests(TestCase):
         self.assertFalse(User.objects.exists())
 
     def test_weak_password_is_rejected(self):
-        """Use Django's password validators rather than storing weak choices."""
+        """Django's password validators reject weak password choices."""
         data = self.registration_data()
         data.update(password1="123", password2="123")
         response = self.client.post("/accounts/register/", data)
@@ -1687,7 +1691,7 @@ class RegistrationWorkflowTests(TestCase):
         self.assertEqual(User.objects.count(), 1)
 
     def test_authenticated_user_cannot_register_another_account(self):
-        """An existing session returns to its dashboard without role changes."""
+        """An existing session returns to its dashboard with the same role."""
         configure_role_groups()
         user = User.objects.create_user(username="existing")
         self.client.force_login(user)
@@ -1706,7 +1710,7 @@ class RegistrationWorkflowTests(TestCase):
 
 
 class PublisherWorkflowTests(TestCase):
-    """Verify newsroom setup and affiliation boundaries without admin access."""
+    """Verify newsroom setup and affiliations without admin access."""
 
     @classmethod
     def setUpTestData(cls):
@@ -1742,7 +1746,7 @@ class PublisherWorkflowTests(TestCase):
         return data
 
     def test_editor_creates_publisher_and_keeps_management_access(self):
-        """Save a publication and retain its creator even if no editor is selected."""
+        """Retain the creating editor when no other editor is selected."""
         self.client.force_login(self.editor)
         response = self.client.post("/publishers/create/", self.payload())
         publisher = Publisher.objects.get(name="New Daily")
@@ -1781,7 +1785,7 @@ class PublisherWorkflowTests(TestCase):
         self.assertEqual(self.publisher.name, "Existing Daily")
 
     def test_affiliated_editor_can_update_details_and_members(self):
-        """A manager can assign another editor and journalists through the site."""
+        """Managers can assign newsroom members through the website."""
         self.client.force_login(self.editor)
         response = self.client.post(
             f"/publishers/{self.publisher.pk}/edit/",
@@ -1827,7 +1831,7 @@ class PublisherWorkflowTests(TestCase):
         self.assertIn("journalists", response.context["form"].errors)
 
     def test_duplicate_publisher_name_is_a_form_error(self):
-        """Respect the model's unique publication name without a server error."""
+        """A duplicate publication name produces a form error."""
         self.client.force_login(self.editor)
         response = self.client.post(
             "/publishers/create/", self.payload(name="Existing Daily")
@@ -1847,7 +1851,7 @@ class PublisherWorkflowTests(TestCase):
                 self.assertEqual(self.client.get(url).status_code, 302)
 
     def test_reader_publication_page_hides_drafts_and_management(self):
-        """Publisher detail obeys the same draft privacy rule as article pages."""
+        """Publication pages preserve the privacy of draft articles."""
         Article.objects.create(
             title="Hidden publisher draft",
             content="Draft",
@@ -1869,7 +1873,7 @@ class PublisherWorkflowTests(TestCase):
         self.assertContains(response, "Manage your subscriptions")
 
     def test_non_editors_cannot_manage_memberships(self):
-        """Reader and journalist accounts cannot edit a publication directly."""
+        """Readers and journalists cannot edit publication details."""
         for user in (self.reader, self.writer):
             self.client.force_login(user)
             response = self.client.post(
@@ -1878,14 +1882,14 @@ class PublisherWorkflowTests(TestCase):
             self.assertEqual(response.status_code, 403)
 
     def test_removed_author_affiliation_is_reported_as_a_form_error(self):
-        """A stale article affiliation must not produce an excluded-field error."""
+        """A stale article affiliation produces a useful form error."""
         article = Article.objects.create(
             title="Prior affiliation",
             content="Story",
             author=self.writer,
             publisher=self.publisher,
         )
-        # The member was removed after authoring; current form choices reject it.
+        # The author was removed; current choices reject their affiliation.
         self.client.force_login(self.writer)
         response = self.client.post(
             f"/articles/{article.pk}/edit/",
@@ -1913,11 +1917,11 @@ class PublisherWorkflowTests(TestCase):
 
 
 class StandaloneNewsJourneyTests(TestCase):
-    """Exercise a complete fresh-install journey using public web forms only."""
+    """Exercise a fresh installation through public web forms."""
 
     @patch("news.views.notify_article_approval", return_value=[])
     def test_register_publish_curate_and_subscribe_without_admin(self, notify):
-        """All roles can complete the main workflow without staff credentials."""
+        """All roles complete the main workflow without staff access."""
         password = "Garden!9River-Sunshine"
         for username, role in [
             ("journey_writer", "journalist"),
