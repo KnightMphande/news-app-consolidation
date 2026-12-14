@@ -42,6 +42,9 @@ autodoc_default_options = {
 }
 autodoc_typehints = "description"
 
+# Model classes imported by forms must link to their defining module.
+viewcode_follow_imported_members = False
+
 templates_path = []
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 
