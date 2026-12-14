@@ -1,4 +1,4 @@
-"""Management command to initialise permissions and reconcile existing users."""
+"""Set up role permissions and reconcile existing users."""
 
 from django.core.management.base import BaseCommand
 
@@ -16,7 +16,7 @@ class Command(BaseCommand):
     help = "Configure news role groups and synchronise existing users."
 
     def handle(self, *args, **options):
-        """Assign current permissions and synchronise every existing account."""
+        """Assign permissions and reconcile each existing account."""
         configure_role_groups()
 
         # Also brings users created before this command into the role system.
