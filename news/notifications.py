@@ -1,4 +1,4 @@
-"""Subscriber delivery and signed internal API integration with bounded timeouts."""
+"""Subscriber delivery and signed API events with bounded timeouts."""
 
 import logging
 from smtplib import SMTPException
