@@ -1,4 +1,4 @@
-"""Token-authenticated article endpoints and signed internal approval events."""
+"""Token-authenticated article API and signed internal approval events."""
 
 import json
 
